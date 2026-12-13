@@ -1,0 +1,17 @@
+[package]
+name = "airplay-ptp"
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-3.0-or-later"
+description = "The clock an AirPlay 2 receiver keeps in step with its sender: PTP as AirPlay 2 uses it"
+publish = false
+
+[dependencies]
+serde_json = { version = "1", optional = true }
+
+[features]
+replay = ["dep:serde_json"]
+
+[[bin]]
+name = "ptp-replay"
+required-features = ["replay"]
